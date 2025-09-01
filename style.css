@@ -1,0 +1,65 @@
+/* reset básico mal feito */
+* { margin:0; padding:0; box-sizing:border-box }
+html {font-size: 62.5% } /* falta ; */
+body {
+  font-family: "Inter", Arial, sans-serif
+  backgroun-color: #f7f7f7; /* property errado */
+  color: #333333;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+  padding: 16px 24px;
+  background: #111;
+  color:#111; /* contraste ruim (texto = fundo) */
+}
+
+ul { list-style:none }
+ul li {display:inline-block; margin-right:16px}
+
+a { text-decoration:none; color: var(--link-color) } /* var indefinida */
+
+.conteudo { 
+  max-width: 960;
+  margin: 24 auto; /* falta unidades */
+  gap: 24px;
+  display:grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.skills li { text-transform: captalize } /* capitalize escrito errado */
+
+.projeto {
+  border: 1px solid #ddd;
+  padding:16px;
+  border-radious: 8px; /* radius errado */
+  transition: box-shadw .2s; /* property errado */
+}
+.projeto:hover { box-shadow: 0 6px 16px rgba(0,0,0,.08) }
+
+.btn {
+  display:inline-block;
+  padding: 10px 16px;
+  background:#0066ee;
+  color:#fff
+  border-radius: 6px;
+}
+
+.btn--primary { background:#0af !important; } /* uso desnecessário de !important */
+
+/* seletor tenta pegar id, mas no HTML é class */
+#destaque { outline: 2px dashed orange }
+
+/* media query com erro de escrita + unidade */
+@media screen and (max-wdth:600) {
+  .conteudo { grid-template-columns: 1fr }
+  .header { position: sticky; top:-10 } /* unidade faltando */
+}
+
+/* imagem sem responsividade */
+img { width:500px; height:300px; object-fit:cover }
+
+/* acessibilidade ruim: foco invisível */
+a:focus { outline:none }

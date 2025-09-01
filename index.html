@@ -1,0 +1,72 @@
+<!DCTYPE html> <!-- DOCTYPE errado -->
+<html>
+<head>
+  <meta charset="utf8"> <!-- encoding inválido -->
+  <title>Portfolio do Joao</title>
+  <meta name="viewport" content="width=device-width initial-scale=1"> <!-- falta vírgula -->
+  <link href="styles.css" rel="stylsheet"> <!-- rel escrito errado -->
+  <link href="normalize.css"> <!-- rel ausente -->
+  <script src="app.js" defer async></script> <!-- desnecessário e conflituoso -->
+  <style>
+    /* estilo inline que conflita com o CSS externo */
+    .btn { background: red !important; colr:#fff } /* color escrito errado */
+  </style>
+</head>
+
+<body id="top" class="dark" role="main"> <!-- role inadequado no body -->
+  <header class="header" id="header" id="header-dup"> <!-- ids duplicados -->
+    <h3>Meu Portfolio</h3> <!-- hierarquia de heading começa no h3 -->
+    <nav>
+      <ul>
+        <div><li><a href="#sobre">Sobre</a></li></div> <!-- div dentro de ul -->
+        <li><a href="contato">Contato</a></li> <!-- link âncora quebrado -->
+        <li><a href="#projetos" title="">Projetos</a></li> <!-- title vazio -->
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section id="sobre" aria-lablledby="titulo-sobre"> <!-- aria mal escrito -->
+      <h1 id="titulo-sobre">Sobre mim</h1>
+      <p>Olá! eu sou <strong>Joao</strong> desenvolvedor front-end junior com 2 anos de esperiência.</p>
+      <img src="img/minha-foto.png"> <!-- alt ausente -->
+      <p>Minhas habilidades</p>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li class="skill">JavaScript</li>
+        <li>acessibilidade</li>
+      </ul>
+    </section>
+
+    <aside>
+      <h1>Contato</h1> <!-- outro h1 no aside -->
+      <p>Email: <a href="mailto:joao@email">joao@email</a></p> <!-- email inválido -->
+      <p>Linkedin: <a href="https://linkedin.com/joao">linkedin.com/joao</a></p> <!-- link possivelmente inválido -->
+    </aside>
+
+    <section id="projetos">
+      <h4>Projetos</h4> <!-- salta do h1 para h4 -->
+      <article class="projeto" aria-role="article"> <!-- atributo inexistente -->
+        <h2>App Lista de Tarefas</h2>
+        <p>Um app simples para gerênciar tarefas.</p>
+        <img src="img/todo.jpg" alt="">
+        <a class="btn" href="https://exemplo.com/todo" target="_blank" target="_self">Ver projeto</a> <!-- targets duplicados -->
+      </article>
+
+      <article class="projeto destaque" id="projeto">
+        <h2>Site Pessoal</h2>
+        <p lang="pt-brz">um site pessoal para estudos.</p> <!-- lang inválido -->
+        <img src="/images/site-pessoal.webp" alt=" ">
+        <a class="btn btn--primary" href="#" aria-labeledby="ver-site">Ver site</a> <!-- aria mal escrito; href # inútil -->
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 Joao da Silva</small>
+    <marquee>Obrigado por visitar!</marquee> <!-- tag obsoleta -->
+    <p id="top">Topo</p> <!-- id duplicado com body -->
+  </footer>
+</body>
+</html>
